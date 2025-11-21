@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Jacobian stability metrics</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<style type="text/css">detaiks.chunk-details > summary.chunk-summary {
+text-align: right;
+}
+details.chunk-details[open] > summary.chunk-summary::after {
+content: "Hide";
+}
+details.chunk-details[open] > summary.chunk-summary > span.chunk-summary-text {
+display: none;
+}
+</style>
+<script>$(document).ready(function(){
+    if (typeof $('[data-toggle="tooltip"]').tooltip === 'function') {
+        $('[data-toggle="tooltip"]').tooltip();
+    }
+    if ($('[data-toggle="popover"]').popover === 'function') {
+        $('[data-toggle="popover"]').popover();
+    }
+});
+</script>
+<style type="text/css">
+.lightable-minimal {
+border-collapse: separate;
+border-spacing: 16px 1px;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-minimal td {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal th {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal thead tr:last-child th {
+border-bottom: 2px solid #00000050;
+empty-cells: hide;
+}
+.lightable-minimal tbody tr:first-child td {
+padding-top: 0.5em;
+}
+.lightable-minimal.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic {
+border-top: 0.16em solid #111111;
+border-bottom: 0.16em solid #111111;
+width: 100%;
+margin-bottom: 10px;
+margin: 10px 5px;
+}
+.lightable-classic tfoot tr td {
+border: 0;
+}
+.lightable-classic tfoot tr:first-child td {
+border-top: 0.14em solid #111111;
+}
+.lightable-classic caption {
+color: #222222;
+}
+.lightable-classic td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic thead tr:last-child th {
+border-bottom: 0.10em solid #111111;
+}
+.lightable-classic.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic-2 {
+border-top: 3px double #111111;
+border-bottom: 3px double #111111;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-classic-2 tfoot tr td {
+border: 0;
+}
+.lightable-classic-2 tfoot tr:first-child td {
+border-top: 3px double #111111;
+}
+.lightable-classic-2 caption {
+color: #222222;
+}
+.lightable-classic-2 td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic-2 th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic-2 tbody tr:last-child td {
+border-bottom: 3px double #111111;
+}
+.lightable-classic-2 thead tr:last-child th {
+border-bottom: 1px solid #111111;
+}
+.lightable-classic-2.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #EEE;
+border-collapse: collapse;
+margin-bottom: 10px;
+}
+.lightable-material tfoot tr td {
+border: 0;
+}
+.lightable-material tfoot tr:first-child td {
+border-top: 1px solid #EEE;
+}
+.lightable-material th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+}
+.lightable-material td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+border-top: 1px solid #eeeeee;
+}
+.lightable-material.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #ddd;
+}
+.lightable-material-dark {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #FFFFFF12;
+border-collapse: collapse;
+margin-bottom: 10px;
+background-color: #363640;
+}
+.lightable-material-dark tfoot tr td {
+border: 0;
+}
+.lightable-material-dark tfoot tr:first-child td {
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF60;
+}
+.lightable-material-dark td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF;
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark.lightable-hover tbody tr:hover {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #FFFFFF12;
+}
+.lightable-paper {
+width: 100%;
+margin-bottom: 10px;
+color: #444;
+}
+.lightable-paper tfoot tr td {
+border: 0;
+}
+.lightable-paper tfoot tr:first-child td {
+border-top: 1px solid #00000020;
+}
+.lightable-paper thead tr:last-child th {
+color: #666;
+vertical-align: bottom;
+border-bottom: 1px solid #00000020;
+line-height: 1.15em;
+padding: 10px 5px;
+}
+.lightable-paper td {
+vertical-align: middle;
+border-bottom: 1px solid #00000010;
+line-height: 1.15em;
+padding: 7px 5px;
+}
+.lightable-paper.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+background-color: #00000008;
+}
+.lightable-paper.lightable-striped tbody td {
+border: 0;
+}
+</style>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Jacobian stability metrics</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview-of-demonstration-data" id="toc-overview-of-demonstration-data">Overview of demonstration
+data</a></li>
+<li><a href="#marss-models" id="toc-marss-models">MARSS models</a>
+<ul>
+<li><a href="#intro-marss-model" id="toc-intro-marss-model">Introduction
+to MARSS models</a></li>
+<li><a href="#marss-in-estar" id="toc-marss-in-estar">MARSS in
+estar</a></li>
+<li><a href="#minimal-case" id="toc-minimal-case">Minimal case</a></li>
+<li><a href="#reactivity" id="toc-reactivity">Reactivity</a></li>
+<li><a href="#maximal-amplification" id="toc-maximal-amplification">Maximal amplification</a></li>
+<li><a href="#initial-resilience" id="toc-initial-resilience">Initial
+resilience</a></li>
+<li><a href="#asymptotic-resilience" id="toc-asymptotic-resilience">Asymptotic resilience</a></li>
+<li><a href="#stochastic-invariability" id="toc-stochastic-invariability">Stochastic invariability</a></li>
+</ul></li>
+<li><a href="#performance-of-functional-metrics" id="toc-performance-of-functional-metrics">Performance of functional
+metrics</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</div>
+
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(estar)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(tibble)</span></code></pre></div>
+</details>
+<pre><code>#&gt; Warning: package &#39;tibble&#39; was built under R version 4.4.3</code></pre>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">library</span>(purrr)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">library</span>(viridis)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">library</span>(MARSS)</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">library</span>(hesim)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;custom_aesthetics.R&quot;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>label_intensity <span class="ot">&lt;-</span> <span class="cf">function</span>(intensity, mu){</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  <span class="fu">paste0</span>(<span class="st">&quot;Conc = &quot;</span>, intensity, <span class="st">&quot; micro g/L&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>}</span></code></pre></div>
+</details>
+<p>Calculation of the so-called “functional stability metrics” (in the
+context of the <code>estar</code> package) relies on the interaction
+strengths between species composing a community. This information is
+classically summarized in the <em>community matrix</em> <span class="citation">(sensu Novak et al. 2016, detailed in the Glossary in
+the main text)</span>. In community models, this is equivalent to a
+time-discrete version <span class="citation">(Downing et al.
+2020)</span> of the Jacobian matrix composed of the partial derivatives
+of the dynamical equations describing each species population growth
+<span class="citation">(Domínguez-García, Dakos, and Kéfi 2019)</span>.
+In real-world communities, interaction strengths can be estimated with
+multivariate autoregressive state-space (MARSS) models.</p>
+<p>In this vignette, we focus on explaining <a href="#intro-marss-model">how a MARSS model works</a>, how these models
+can be used with the functions provided by the <a href="#marss-in-estar"><code>estar</code> package</a>, and the issues
+that may arise when empirical data is <a href="#limited-data">limited</a>. To facilitate understanding, we
+illustrate the definition of a MARSS model in the context of this
+application to an aquatic community. For a more general and formal
+definition, refer to the <a href="https://nwfsc-timeseries.github.io/MARSS/"><code>MARSS</code>
+package documentation</a>.</p>
+<div id="overview-of-demonstration-data" class="section level1">
+<h1>Overview of demonstration data</h1>
+<p>Similar to what we did for the univariate stability metrics, we
+illustrate the use of functional stability metrics on a dataset compiled
+from an ecotoxicological study about the effects of insecticide on a
+community of aquatic macroinvertebrates <span class="citation">(Brink et
+al. 1996; Wijngaarden et al. 1996)</span>. The insecticide chlorpyrifos
+negatively affects freshwater macroinvertebrates, and, to a lesser
+degree, zooplankton species. This insecticide was applied at four
+different concentrations (0.1, 0.9, 6, and 44 <span class="math inline">\(\mu\)</span>g/ L), with two replicates per
+concentration level. Additionally, four replicates were used as control,
+i.e. an undisturbed systems (‘baseline’ in <code>estar</code>
+terminology). The community is composed of 128 species, classified into
+5 functional groups: herbivores, detritiherbivores, carnivores,
+omnivores, and detritivores.</p>
+<div class="float">
+<img role="img" aria-label="Organism mean count (log axis) of the five functional groups over the course of ecotoxicological experiment. The vertical dashed line identifies the time when chloryfiros insecticide was applied (at week 0), and facets represent the different concentrations (micro g/L)." src="data:image/png;base64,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" alt="Organism mean count (log axis) of the five functional groups over the course of ecotoxicological experiment. The vertical dashed line identifies the time when chloryfiros insecticide was applied (at week 0), and facets represent the different concentrations (micro g/L)." />
+<div class="figcaption">Organism mean count (log axis) of the five
+functional groups over the course of ecotoxicological experiment. The
+vertical dashed line identifies the time when chloryfiros insecticide
+was applied (at week 0), and facets represent the different
+concentrations (micro g/L).</div>
+</div>
+</div>
+<div id="marss-models" class="section level1">
+<h1>MARSS models</h1>
+<div id="intro-marss-model" class="section level2">
+<h2>Introduction to MARSS models</h2>
+<p>A complete MARSS model that describes a state process (<span class="math inline">\(\mathbf{X}\)</span>) assessed via an observation
+process (<span class="math inline">\(\mathbf{Y}\)</span>) is defined as:
+<span class="math display">\[\begin{equation}
+\begin{gathered}
+\mathbf{x}_t =
+\mathbf{B}\mathbf{x}_{t-1}+\mathbf{u}+\mathbf{C}_{t}\mathbf{c}_{t}+\mathbf{w}_t
+\text{ where } \mathbf{w}_t \sim \ \text{MVN}(0,\mathbf{Q}) \\
+\mathbf{y}_t =
+\mathbf{Z}\mathbf{x}_t+\mathbf{a}+\mathbf{D}_{t}\mathbf{d}_{t}+\mathbf{v}_t
+\text{ where } \mathbf{v}_t \sim \ \text{MVN}(0,\mathbf{R}) \\
+\mathbf{x}_1 \sim\ \text{MVN}(\pi,\Lambda) \text{ or } \mathbf{x}_0
+\sim\ \text{MVN}(\pi,\Lambda)
+\end{gathered}
+\end{equation}\]</span></p>
+<p>where</p>
+<ul>
+<li><span class="math inline">\(\mathbf{X}\)</span> is a <span class="math inline">\(m \times T\)</span> matrix, composed of the
+unknown abundance values of <span class="math inline">\(m\)</span>
+species or functional groups (<span class="math inline">\(fg\)</span>,
+rows), over time <span class="math inline">\(T\)</span> (<span class="math inline">\(t\)</span>, columns)</li>
+</ul>
+<span class="math display">\[\begin{equation}
+X=
+\begin{bmatrix}
+    x_{fg1, t1} &amp; x_{fg1, t2} &amp; ... &amp; x_{fg1, tT}\\
+    x_{fg2, t1} &amp; x_{fg2, t2} &amp; ... &amp; x_{fg2, tT}\\
+      ... &amp; ... &amp; ... &amp; ...\\
+      x_{fgm, t1} &amp; x_{fgm, t2} &amp; ... &amp; x_{fgm, tT}
+\end{bmatrix}
+\end{equation}\]</span>
+<ul>
+<li><span class="math inline">\(\mathbf{Y}\)</span> is a <span class="math inline">\(n \times T\)</span> matrix, composed of <span class="math inline">\(n\)</span> observations (rows) over time <span class="math inline">\(T\)</span> (<span class="math inline">\(t\)</span>, columns)</li>
+</ul>
+<span class="math display">\[\begin{equation}
+Y=
+\begin{bmatrix}
+    y_{1, t1} &amp; y_{1, t2} &amp; ... &amp; y_{1, tT}\\
+    y_{2, t1} &amp; y_{2, t2} &amp; ... &amp; y_{2, tT}\\
+    ... &amp; ... &amp; ... &amp; ...\\
+    y_{n, t1} &amp; y_{n, t2} &amp; ... &amp; y_{n, tT}
+\end{bmatrix}
+\end{equation}\]</span>
+<p>Note that:</p>
+<ul>
+<li>considering that the observations in <span class="math inline">\(\mathbf{Y}\)</span> refer to processes <span class="math inline">\(\mathbf{X}\)</span>, <span class="math inline">\(n
+\geq m\)</span>. Missing values can be passed as <code>NA</code>.</li>
+<li>from <span class="math inline">\(\mathbf{X}\)</span> and <span class="math inline">\(\mathbf{Y}\)</span> alone, it is impossible to
+trace how observations refer to processes. We will address this in the
+description of <span class="math inline">\(\mathbf{Y}\)</span>.</li>
+</ul>
+<p>The state process (<span class="math inline">\(\mathbf{X}\)</span>)
+is described by:</p>
+<ul>
+<li><span class="math inline">\(\mathbf{x}_t\)</span> is a <span class="math inline">\(m \times 1\)</span> vector of unknown abundances
+of the <span class="math inline">\(m\)</span> species at time <span class="math inline">\(t\)</span>.</li>
+<li><span class="math inline">\(\mathbf{B}\)</span> is a <span class="math inline">\(m \times m\)</span> matrix of states covariances.
+This is the matrix of <strong>interactions strengths</strong> (<span class="math inline">\(\beta\)</span>) we want to estimate to calculate
+community-based stability metrics.</li>
+<li><span class="math inline">\(\mathbf{u}\)</span> is a <span class="math inline">\(m \times 1\)</span> vector of states fixed values.
+For example, expected abundance values for each functional group.</li>
+<li><span class="math inline">\(\mathbf{C}_t\)</span> is a <span class="math inline">\(m \times p\)</span> matrix of coefficients (<span class="math inline">\(\gamma\)</span>) of each of the <span class="math inline">\(p\)</span> covariates (enviromental conditions)
+effects on each of the <span class="math inline">\(m\)</span> states
+(abundances).</li>
+<li><span class="math inline">\(\mathbf{c}_t\)</span> is a <span class="math inline">\(p \times 1\)</span> vector of covariate values.
+For example, environmental conditions which are expected to affect
+abundances.</li>
+<li><span class="math inline">\(\mathbf{w}_t\)</span> is a <span class="math inline">\(m \times 1\)</span> vector of the state (<span class="math inline">\(X\)</span>) process errors. These account for the
+stochasticity of the system.</li>
+</ul>
+<p>Thus, in matrix formulation:</p>
+<span class="math display">\[\begin{equation}
+\begin{bmatrix}
+    x_{1}\\
+    ... \\
+    x_{m}
+    \end{bmatrix}_t =
+\begin{bmatrix}
+    \beta_{\mathrm{1,1}} &amp; ... &amp; \beta_{\mathrm{1,m}} \\
+    ... &amp; ... &amp; ... \\
+    \beta_{\mathrm{m,1}} &amp; ... &amp; \beta_{\mathrm{m,m}}
+\end{bmatrix}
+\begin{bmatrix}
+    x_{1}\\
+    ... \\
+    x_{m}
+\end{bmatrix}_{t-1}
++
+\begin{bmatrix}
+    u_{1}\\
+    ...\\
+    u_{m}
+\end{bmatrix}
++
+\begin{bmatrix}
+    \gamma_{\mathrm{1,1}} &amp; ... &amp; \gamma_{\mathrm{1,p}} \\
+    ... &amp; ... &amp; ... \\
+    \gamma_{\mathrm{m,1}} &amp; ... &amp; \gamma_{\mathrm{m,p}}
+\end{bmatrix}
+\begin{bmatrix}
+    c_{\mathrm{1}} \\
+    ... \\
+    c_{\mathrm{m}}
+\end{bmatrix}_{t}
++
+\begin{bmatrix}
+w_{1}\\
+...\\
+w_{m}
+\end{bmatrix}_t \\
+\end{equation}\]</span>
+<p>The <span class="math inline">\(w_{t}\)</span> errors follow a
+multivariate normal distribution of mean 0, and covariance <span class="math inline">\(\mathbf{Q}_t\)</span> (a <span class="math inline">\(m \times m\)</span> matrix). <span class="math display">\[\begin{equation}
+\mathbf{w}_t \sim \,\text{MVN}
+\begin{pmatrix}
+0,
+    \begin{bmatrix}
+        \sigma_{\mathrm{1}} &amp; ... &amp; \sigma_{\mathrm{1,m}} \\
+        ... &amp; ... &amp; ... \\
+        \sigma_{\mathrm{m,1}} &amp; ... &amp; \sigma_{\mathrm{m}} \\
+        \end{bmatrix}
+\end{pmatrix}\\
+\end{equation}\]</span></p>
+<p>where (<span class="math inline">\(\sigma\)</span>) refer to
+variances of abundances (diagonal) and covariances among abundances of
+different species (off-diagonal).</p>
+<p>The model initial conditions can be specified at <span class="math inline">\(t=0\)</span> (<span class="math inline">\(x_0\)</span>) or <span class="math inline">\(t=1\)</span> (<span class="math inline">\(x_1\)</span>).</p>
+<span class="math display">\[\begin{equation}
+\begin{bmatrix}
+    x_{fg1}\\
+    ...\\
+    x_{fgm}
+\end{bmatrix}_0
+=
+\begin{bmatrix}
+    \mu_1\\
+    ...\\
+    \mu_m
+\end{bmatrix}_t
+\end{equation}\]</span>
+<p>The observation process (<span class="math inline">\(\mathbf{Y}\)</span>) is described by:</p>
+<ul>
+<li><span class="math inline">\(\mathbf{y}_t\)</span> is a <span class="math inline">\(m \times 1\)</span> vector with the number of
+<span class="math inline">\(n\)</span> observations taken at time <span class="math inline">\(t\)</span>.</li>
+<li><span class="math inline">\(\mathbf{Z}_t\)</span> is a <span class="math inline">\(n \times m\)</span> matrix which describes the
+relationships (<span class="math inline">\(\zeta\)</span>) between
+hidden states <span class="math inline">\(\mathbf{x}\)</span> (real
+abundances of functional groups) and the observations <span class="math inline">\(\mathbf{y}\)</span> (samples).</li>
+<li><span class="math inline">\(\mathbf{a}\)</span> is a <span class="math inline">\(n \times 1\)</span> vector of fixed values.</li>
+<li><span class="math inline">\(\mathbf{D}_t\)</span> is a <span class="math inline">\(n \times q\)</span> matrix of <span class="math inline">\(\delta\)</span> coefficients of each of the <span class="math inline">\(q\)</span> covariates on each of the <span class="math inline">\(n\)</span> observations.</li>
+<li><span class="math inline">\(\mathbf{d}_t\)</span> s a <span class="math inline">\(q \times 1\)</span> vector of covariate values
+affecting the observation process.</li>
+<li><span class="math inline">\(\mathbf{v}_t\)</span> is a <span class="math inline">\(n \times 1\)</span> vector of observation errors.
+They follow a multivariate normal distribution with mean 0, and
+covariance <span class="math inline">\(\mathbf{R}_t\)</span> (a <span class="math inline">\(n \times n\)</span> matrix) .</li>
+</ul>
+<p>In matrix formulation:</p>
+<span class="math display">\[\begin{equation}
+\begin{bmatrix}
+    y_{1}\\
+    ... \\
+    y_{n}
+    \end{bmatrix}_t =
+\begin{bmatrix}
+    \zeta_{\mathrm{1,1}} &amp; ... &amp; \zeta_{\mathrm{1,m}} \\
+    ... &amp; ... &amp; ... \\
+    \zeta_{\mathrm{m,1}} &amp; ... &amp; \zeta_{\mathrm{m,m}}
+\end{bmatrix}
+\begin{bmatrix}
+    x_{1}\\
+    ... \\
+    x_{m}
+\end{bmatrix}_{t-1}
++
+\begin{bmatrix}
+    a_{obs1}\\
+    ...\\
+    a_{obsn}
+\end{bmatrix}
++
+\begin{bmatrix}
+    \delta_{\mathrm{1,1}} &amp; ... &amp; \delta_{\mathrm{1,q}} \\
+    ... &amp; ... &amp; ... \\
+    \delta_{\mathrm{n,1}} &amp; ... &amp; \delta_{\mathrm{q,q}}
+\end{bmatrix}
+\begin{bmatrix}
+    d_{\mathrm{1}} \\
+    ... \\
+    d_{\mathrm{q}}
+\end{bmatrix}_{t}
++
+\begin{bmatrix}
+v_{obs1}\\
+...\\
+v_{obsn}
+\end{bmatrix}_t \\
+\end{equation}\]</span>
+<p>The <span class="math inline">\(v_{t}\)</span> errors follow a
+multivariate normal distribution of mean 0, and covariance <span class="math inline">\(\mathbf{R}_t\)</span> (a <span class="math inline">\(n \times n\)</span> matrix). <span class="math display">\[\begin{equation}
+\mathbf{v}_t \sim \,\text{MVN}
+\begin{pmatrix}
+0,
+    \begin{bmatrix}
+        \sigma_{\mathrm{1}} &amp; ... &amp; \sigma_{\mathrm{1,n}} \\
+        ... &amp; ... &amp; ... \\
+        \sigma_{\mathrm{n,1}} &amp; ... &amp; \sigma_{\mathrm{n}} \\
+        \end{bmatrix}
+\end{pmatrix}\\
+\end{equation}\]</span></p>
+<p>The terms <span class="math inline">\(\mathbf{y}_t\)</span>, <span class="math inline">\(\mathbf{c}_t\)</span> and <span class="math inline">\(\mathbf{d}_t\)</span> are empirical data that are
+provided by the user. The remaining terms <span class="math inline">\(\mathbf{B}\)</span>, <span class="math inline">\(\mathbf{u}\)</span>, <span class="math inline">\(\mathbf{C}\)</span>, <span class="math inline">\(\mathbf{Q}\)</span>, <span class="math inline">\(\mathbf{Z}\)</span>, <span class="math inline">\(\mathbf{a}\)</span>, <span class="math inline">\(\mathbf{D}\)</span>, and <span class="math inline">\(\mathbf{R}\)</span> can be estimated or some of
+them (e.g. <span class="math inline">\(\mathbf{u}\)</span>, <span class="math inline">\(\mathbf{Q}\)</span>) can be fixed to certain
+values based on the assumptions about the system. The terms <span class="math inline">\(\mathbf{c}_t\)</span> and <span class="math inline">\(\mathbf{d}_t\)</span> must be given as an input,
+without any missing values.</p>
+</div>
+<div id="marss-in-estar" class="section level2">
+<h2>MARSS in estar</h2>
+<p>When calculating the functional metrics the user can either provide
+the required community matrix (<span class="math inline">\(\mathbf{B}\)</span>) or have it estimated from the
+empirical data using a set of predefined assumptions about the modeled
+community. Empirical data in this case constitutes time series of
+population abundances (or biomass) of all the species (or functional
+groups) in the community. None of the parameters detailed here have
+default values in functions that calculate the community-based stability
+metrics. The motivation for it is to avoid the indiscriminate use, and
+thus force the user to take into consideration the implications of the
+chosen assumptions.</p>
+<p>When fitting MARSS models, the user can have up to eight matrices or
+vectors of parameters estimated (Holmes, Scheuerell, et al., 2024). This
+is true for all other parameters of the model, which refer to the (co )
+variances and errors of abundance and observation processes. The species
+interaction matrix (B) is usually fully estimated, i.e. all interaction
+strengths are estimated. It is however possible to constrain values to
+specific values or in relation to each other. We showcase the use of
+MARSS in a system assumed to be at equilibrium, with zero observational
+error, zero covariates (e..g. environmental conditions affecting
+abundances or the observation). These assumptions reflect knowledge
+about the system, which, in our case we assume to be minimal. However,
+for that reason, we also leave it for the user to define their own
+assumptions. They will affect the estimation of B. Moreover, it is
+important to point out that the calculation of asymptotic resilience
+(Downing et al., 2020) implemented in the package requires that process
+error and constant covariates.</p>
+<p>Pay attention to careful specification of the parameters for the
+options. For example, a care should be made when specifying the initial
+and the final time step of the time series. If the user knows the exact
+timing when the disturbance took place, then the time series should
+start right from that time point or one time step (whatever appropriate
+time step is useful) after.</p>
+<p>We present a minimal case of one single observation per state process
+and other simplifying assumptions.</p>
+</div>
+<div id="minimal-case" class="section level2">
+<h2>Minimal case</h2>
+<p>The calculation of asymptotic resilience (<span class="citation">Downing et al. (2020)</span>) that is used in the
+package requires zero process error and constant covariates. Therefore,
+our minimal case assumes that:</p>
+<ul>
+<li>Each observation corresponds to one state process (<span class="math inline">\(y_i = x_i\)</span>), thus <span class="math inline">\(\mathbf{Z}\)</span> = “identity”. In our case we
+have 5 functional groups, therefore <span class="math inline">\(\mathbf{Z}\)</span> corresponds to a <span class="math inline">\(5 \times 5\)</span> identity matrix, since <span class="math inline">\(n = m\)</span>:</li>
+</ul>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>Z_I5 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">list</span>(<span class="dv">0</span>), <span class="dv">5</span>, <span class="dv">5</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">diag</span>(Z_I5) <span class="ot">&lt;-</span> <span class="dv">1</span></span></code></pre></div>
+</details>
+<ul>
+<li>All functional groups have the same state processes variance: <span class="math inline">\(w_t = \sigma\)</span>, thus
+<code>Q = &quot;diagonal and equal&quot;</code> (in MARSS terminology), which
+equates to <span class="math display">\[\begin{equation}
+\begin{bmatrix}
+      \sigma &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+      0 &amp; \sigma &amp; 0 &amp; 0 &amp; 0 \\
+      0 &amp; 0 &amp; \sigma &amp; 0 &amp; 0 \\
+      0 &amp; 0 &amp; 0 &amp; \sigma &amp; 0 \\
+      0 &amp; 0 &amp; 0 &amp; 0 &amp; \sigma\\
+      \end{bmatrix}
+\end{equation}\]</span><br />
+</li>
+<li>Observational error is the same for all functional groups and is
+assumed to be 0 (we assume complete knowledge of the system): <span class="math inline">\(v_t = v\)</span>, thus <code>R = 0</code></li>
+<li>Constant covariates: <span class="math inline">\(C_{t} = C\)</span>
+and <span class="math inline">\(c_{t} = c = 0\)</span></li>
+<li>We assume that the system is at equilibrium, therefore: <span class="math inline">\(U\)</span> = <span class="math inline">\(A\)</span> = 0</li>
+<li><span class="math inline">\(X_0 = X_{t=1}\)</span>, which is passed
+to the <code>MARSS()</code> as the argument <code>tinitx = 1</code></li>
+</ul>
+<p>Such model is formalized as:</p>
+<span class="math display">\[\begin{equation}
+X = \mathbf{B} \times X_{t-1} + C.0 + 0 + 0 \\
+
+Y =  Z  \times X_t + 0 + D_t.0 + v \\
+\end{equation}\]</span>
+<p>Thus, our aquatic commmunity data must be split by the concentration
+of the pesticide, into matrices <span class="math inline">\(Y_{control},
+Y_{0.1}, Y_{0.9}, Y_6, Y_{44}\)</span>, each containing the time-series
+of functional group counts under one treatment. We have two replicates
+per treatment and four replicates for the control but we are modelling
+one observation as corresponding to one state processes, therefore a
+choice must be made how to deal with this. One possibility is to
+randomly pick one of the replicates per treatment. Alternatively, one
+can choose to average the data over replicates. We here use the mean of
+species abundances over all replicates:</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="do">## calculate z-scores of abundances</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>aquacommz_allscen.ldf <span class="ot">&lt;-</span> aquacomm_fgps <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">filter</span>(time <span class="sc">&gt;=</span> <span class="dv">1</span> , time <span class="sc">&lt;=</span> <span class="dv">28</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">mutate_at</span>(<span class="fu">vars</span>(herb, detr_herb, carn, omni, detr), </span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>                     <span class="sc">~</span>MARSS<span class="sc">::</span><span class="fu">zscore</span>(.)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(herb, detr_herb, carn, omni, detr),</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>                         <span class="sc">~</span>dplyr<span class="sc">::</span><span class="fu">na_if</span>(., <span class="dv">0</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>    tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(herb, detr_herb, carn, omni, detr),</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>                        <span class="at">names_to =</span> <span class="st">&quot;fgp&quot;</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>                        <span class="at">values_to =</span> <span class="st">&quot;abund_z&quot;</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="do">## summarize abunds over replicates</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>aquacommz_allscen.summldf <span class="ot">&lt;-</span> aquacommz_allscen.ldf <span class="sc">%&gt;%</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">group_by</span>(time, treat, fgp) <span class="sc">%&gt;%</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">abundz_mu =</span> <span class="fu">mean</span> (abund_z),</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>                     <span class="at">abundz_sd =</span> <span class="fu">sd</span>(abund_z)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">ungroup</span>()</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; `summarise()` has grouped output by &#39;time&#39;, &#39;treat&#39;. You can override using the</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; `.groups` argument.</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="do">## convert into time-series matrix</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>aquacommz_allscen.summmxls <span class="ot">&lt;-</span> aquacommz_allscen.summldf <span class="sc">%&gt;%</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">select</span>(time, treat, fgp, abundz_mu) <span class="sc">%&gt;%</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a>    <span class="fu">split</span>(.<span class="sc">$</span>treat) <span class="sc">%&gt;%</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map</span>(<span class="sc">~</span> dplyr<span class="sc">::</span><span class="fu">select</span>(., time, fgp, abundz_mu) <span class="sc">%&gt;%</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a>        <span class="fu">unique</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a>        tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">id_cols =</span> fgp,</span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a>                           <span class="at">names_from =</span> time, <span class="at">values_from =</span> <span class="st">&quot;abundz_mu&quot;</span>, </span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a>                           <span class="at">names_prefix =</span> <span class="st">&quot;time &quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a>        tibble<span class="sc">::</span><span class="fu">column_to_rownames</span>(<span class="at">var =</span> <span class="st">&quot;fgp&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a>        <span class="fu">as.matrix</span>())</span></code></pre></div>
+</details>
+<p>Next, we prepare the arguments to be used for specifying the MARSS
+model according to the minimal requirements case outlined above. As we
+want to estimate all interaction strengths, we set
+<code>B = &quot;unconstrained&quot;</code>.</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="do">## 5 groups</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="do">### no observation error variance: 0 reps (summarized data), 5 gps</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>R_05 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">list</span>(<span class="dv">0</span>), <span class="dv">5</span>, <span class="dv">5</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>aquacommz_allscen.marssls <span class="ot">&lt;-</span> aquacommz_allscen.summmxls <span class="sc">%&gt;%</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map</span>(<span class="sc">~</span> <span class="fu">MARSS</span>(.,</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>                <span class="fu">list</span>(<span class="at">B =</span> <span class="st">&quot;unconstrained&quot;</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>                     <span class="at">U =</span> <span class="st">&quot;zero&quot;</span>, <span class="at">A =</span> <span class="st">&quot;zero&quot;</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>                     <span class="at">Z =</span> <span class="st">&quot;identity&quot;</span>, <span class="do">## Z_I5 could also have been provided here </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>                     <span class="at">Q =</span> <span class="st">&quot;diagonal and equal&quot;</span>, </span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>                     <span class="at">R =</span> R_05,</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>                     <span class="at">tinitx =</span> <span class="dv">1</span>),</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>                <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>))</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; Success! Converged in 102 iterations.</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; Function MARSSkfas used for likelihood calculation.</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; MARSS fit is</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; Estimation method: BFGS </span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; Estimation converged in 102 iterations. </span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; Log-likelihood: 12.89424 </span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; AIC: 36.21151   AICc: 188.8269   </span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt;  </span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt;                Estimate</span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; B.(1,1)        -0.00384</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; B.(2,1)        -0.48776</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; B.(3,1)         0.49413</span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; B.(4,1)        -0.63563</span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; B.(5,1)        -0.88599</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; B.(1,2)        -0.79441</span></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co">#&gt; B.(2,2)        -0.71431</span></span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="co">#&gt; B.(3,2)         0.34129</span></span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co">#&gt; B.(4,2)        -1.06959</span></span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a><span class="co">#&gt; B.(5,2)        -0.23848</span></span>
+<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a><span class="co">#&gt; B.(1,3)         1.06766</span></span>
+<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a><span class="co">#&gt; B.(2,3)         0.88814</span></span>
+<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a><span class="co">#&gt; B.(3,3)        -0.59104</span></span>
+<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a><span class="co">#&gt; B.(4,3)         1.19712</span></span>
+<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a><span class="co">#&gt; B.(5,3)         1.03068</span></span>
+<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a><span class="co">#&gt; B.(1,4)         1.06455</span></span>
+<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a><span class="co">#&gt; B.(2,4)         2.28849</span></span>
+<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; B.(3,4)        -0.48379</span></span>
+<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a><span class="co">#&gt; B.(4,4)         1.78597</span></span>
+<span id="cb6-43"><a href="#cb6-43" tabindex="-1"></a><span class="co">#&gt; B.(5,4)         1.15372</span></span>
+<span id="cb6-44"><a href="#cb6-44" tabindex="-1"></a><span class="co">#&gt; B.(1,5)         0.64510</span></span>
+<span id="cb6-45"><a href="#cb6-45" tabindex="-1"></a><span class="co">#&gt; B.(2,5)         0.26483</span></span>
+<span id="cb6-46"><a href="#cb6-46" tabindex="-1"></a><span class="co">#&gt; B.(3,5)         0.23857</span></span>
+<span id="cb6-47"><a href="#cb6-47" tabindex="-1"></a><span class="co">#&gt; B.(4,5)         0.59291</span></span>
+<span id="cb6-48"><a href="#cb6-48" tabindex="-1"></a><span class="co">#&gt; B.(5,5)         0.76098</span></span>
+<span id="cb6-49"><a href="#cb6-49" tabindex="-1"></a><span class="co">#&gt; Q.diag          0.03073</span></span>
+<span id="cb6-50"><a href="#cb6-50" tabindex="-1"></a><span class="co">#&gt; x0.X.carn      -1.23766</span></span>
+<span id="cb6-51"><a href="#cb6-51" tabindex="-1"></a><span class="co">#&gt; x0.X.detr      -1.76648</span></span>
+<span id="cb6-52"><a href="#cb6-52" tabindex="-1"></a><span class="co">#&gt; x0.X.detr_herb -1.84701</span></span>
+<span id="cb6-53"><a href="#cb6-53" tabindex="-1"></a><span class="co">#&gt; x0.X.herb       0.25242</span></span>
+<span id="cb6-54"><a href="#cb6-54" tabindex="-1"></a><span class="co">#&gt; x0.X.omni      -0.26112</span></span>
+<span id="cb6-55"><a href="#cb6-55" tabindex="-1"></a><span class="co">#&gt; Initial states (x0) defined at t=1</span></span>
+<span id="cb6-56"><a href="#cb6-56" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-57"><a href="#cb6-57" tabindex="-1"></a><span class="co">#&gt; Standard errors have not been calculated. </span></span>
+<span id="cb6-58"><a href="#cb6-58" tabindex="-1"></a><span class="co">#&gt; Use MARSSparamCIs to compute CIs and bias estimates.</span></span>
+<span id="cb6-59"><a href="#cb6-59" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-60"><a href="#cb6-60" tabindex="-1"></a><span class="co">#&gt; Success! Converged in 64 iterations.</span></span>
+<span id="cb6-61"><a href="#cb6-61" tabindex="-1"></a><span class="co">#&gt; Function MARSSkfas used for likelihood calculation.</span></span>
+<span id="cb6-62"><a href="#cb6-62" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-63"><a href="#cb6-63" tabindex="-1"></a><span class="co">#&gt; MARSS fit is</span></span>
+<span id="cb6-64"><a href="#cb6-64" tabindex="-1"></a><span class="co">#&gt; Estimation method: BFGS </span></span>
+<span id="cb6-65"><a href="#cb6-65" tabindex="-1"></a><span class="co">#&gt; Estimation converged in 64 iterations. </span></span>
+<span id="cb6-66"><a href="#cb6-66" tabindex="-1"></a><span class="co">#&gt; Log-likelihood: 22.73044 </span></span>
+<span id="cb6-67"><a href="#cb6-67" tabindex="-1"></a><span class="co">#&gt; AIC: 16.53912   AICc: 169.1545   </span></span>
+<span id="cb6-68"><a href="#cb6-68" tabindex="-1"></a><span class="co">#&gt;  </span></span>
+<span id="cb6-69"><a href="#cb6-69" tabindex="-1"></a><span class="co">#&gt;                Estimate</span></span>
+<span id="cb6-70"><a href="#cb6-70" tabindex="-1"></a><span class="co">#&gt; B.(1,1)         -0.4165</span></span>
+<span id="cb6-71"><a href="#cb6-71" tabindex="-1"></a><span class="co">#&gt; B.(2,1)         -0.0461</span></span>
+<span id="cb6-72"><a href="#cb6-72" tabindex="-1"></a><span class="co">#&gt; B.(3,1)          0.7853</span></span>
+<span id="cb6-73"><a href="#cb6-73" tabindex="-1"></a><span class="co">#&gt; B.(4,1)         -0.6549</span></span>
+<span id="cb6-74"><a href="#cb6-74" tabindex="-1"></a><span class="co">#&gt; B.(5,1)          1.0068</span></span>
+<span id="cb6-75"><a href="#cb6-75" tabindex="-1"></a><span class="co">#&gt; B.(1,2)         -0.3959</span></span>
+<span id="cb6-76"><a href="#cb6-76" tabindex="-1"></a><span class="co">#&gt; B.(2,2)         -0.0530</span></span>
+<span id="cb6-77"><a href="#cb6-77" tabindex="-1"></a><span class="co">#&gt; B.(3,2)         -0.2897</span></span>
+<span id="cb6-78"><a href="#cb6-78" tabindex="-1"></a><span class="co">#&gt; B.(4,2)         -1.3143</span></span>
+<span id="cb6-79"><a href="#cb6-79" tabindex="-1"></a><span class="co">#&gt; B.(5,2)          0.4224</span></span>
+<span id="cb6-80"><a href="#cb6-80" tabindex="-1"></a><span class="co">#&gt; B.(1,3)         -0.1699</span></span>
+<span id="cb6-81"><a href="#cb6-81" tabindex="-1"></a><span class="co">#&gt; B.(2,3)          0.8898</span></span>
+<span id="cb6-82"><a href="#cb6-82" tabindex="-1"></a><span class="co">#&gt; B.(3,3)         -0.1784</span></span>
+<span id="cb6-83"><a href="#cb6-83" tabindex="-1"></a><span class="co">#&gt; B.(4,3)         -0.2465</span></span>
+<span id="cb6-84"><a href="#cb6-84" tabindex="-1"></a><span class="co">#&gt; B.(5,3)          0.1291</span></span>
+<span id="cb6-85"><a href="#cb6-85" tabindex="-1"></a><span class="co">#&gt; B.(1,4)          0.7078</span></span>
+<span id="cb6-86"><a href="#cb6-86" tabindex="-1"></a><span class="co">#&gt; B.(2,4)         -0.7165</span></span>
+<span id="cb6-87"><a href="#cb6-87" tabindex="-1"></a><span class="co">#&gt; B.(3,4)          0.2834</span></span>
+<span id="cb6-88"><a href="#cb6-88" tabindex="-1"></a><span class="co">#&gt; B.(4,4)          0.6668</span></span>
+<span id="cb6-89"><a href="#cb6-89" tabindex="-1"></a><span class="co">#&gt; B.(5,4)         -0.4993</span></span>
+<span id="cb6-90"><a href="#cb6-90" tabindex="-1"></a><span class="co">#&gt; B.(1,5)          0.2784</span></span>
+<span id="cb6-91"><a href="#cb6-91" tabindex="-1"></a><span class="co">#&gt; B.(2,5)         -0.1199</span></span>
+<span id="cb6-92"><a href="#cb6-92" tabindex="-1"></a><span class="co">#&gt; B.(3,5)         -0.4755</span></span>
+<span id="cb6-93"><a href="#cb6-93" tabindex="-1"></a><span class="co">#&gt; B.(4,5)          0.0676</span></span>
+<span id="cb6-94"><a href="#cb6-94" tabindex="-1"></a><span class="co">#&gt; B.(5,5)          0.4803</span></span>
+<span id="cb6-95"><a href="#cb6-95" tabindex="-1"></a><span class="co">#&gt; Q.diag           0.0188</span></span>
+<span id="cb6-96"><a href="#cb6-96" tabindex="-1"></a><span class="co">#&gt; x0.X.carn       -0.9269</span></span>
+<span id="cb6-97"><a href="#cb6-97" tabindex="-1"></a><span class="co">#&gt; x0.X.detr        0.7523</span></span>
+<span id="cb6-98"><a href="#cb6-98" tabindex="-1"></a><span class="co">#&gt; x0.X.detr_herb  -0.5069</span></span>
+<span id="cb6-99"><a href="#cb6-99" tabindex="-1"></a><span class="co">#&gt; x0.X.herb       -0.8082</span></span>
+<span id="cb6-100"><a href="#cb6-100" tabindex="-1"></a><span class="co">#&gt; x0.X.omni       -1.2319</span></span>
+<span id="cb6-101"><a href="#cb6-101" tabindex="-1"></a><span class="co">#&gt; Initial states (x0) defined at t=1</span></span>
+<span id="cb6-102"><a href="#cb6-102" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-103"><a href="#cb6-103" tabindex="-1"></a><span class="co">#&gt; Standard errors have not been calculated. </span></span>
+<span id="cb6-104"><a href="#cb6-104" tabindex="-1"></a><span class="co">#&gt; Use MARSSparamCIs to compute CIs and bias estimates.</span></span>
+<span id="cb6-105"><a href="#cb6-105" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-106"><a href="#cb6-106" tabindex="-1"></a><span class="co">#&gt; Success! Converged in 457 iterations.</span></span>
+<span id="cb6-107"><a href="#cb6-107" tabindex="-1"></a><span class="co">#&gt; Function MARSSkfas used for likelihood calculation.</span></span>
+<span id="cb6-108"><a href="#cb6-108" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-109"><a href="#cb6-109" tabindex="-1"></a><span class="co">#&gt; MARSS fit is</span></span>
+<span id="cb6-110"><a href="#cb6-110" tabindex="-1"></a><span class="co">#&gt; Estimation method: BFGS </span></span>
+<span id="cb6-111"><a href="#cb6-111" tabindex="-1"></a><span class="co">#&gt; Estimation converged in 457 iterations. </span></span>
+<span id="cb6-112"><a href="#cb6-112" tabindex="-1"></a><span class="co">#&gt; Log-likelihood: -17.78594 </span></span>
+<span id="cb6-113"><a href="#cb6-113" tabindex="-1"></a><span class="co">#&gt; AIC: 97.57189   AICc: 250.1873   </span></span>
+<span id="cb6-114"><a href="#cb6-114" tabindex="-1"></a><span class="co">#&gt;  </span></span>
+<span id="cb6-115"><a href="#cb6-115" tabindex="-1"></a><span class="co">#&gt;                Estimate</span></span>
+<span id="cb6-116"><a href="#cb6-116" tabindex="-1"></a><span class="co">#&gt; B.(1,1)         -0.6455</span></span>
+<span id="cb6-117"><a href="#cb6-117" tabindex="-1"></a><span class="co">#&gt; B.(2,1)         -1.6432</span></span>
+<span id="cb6-118"><a href="#cb6-118" tabindex="-1"></a><span class="co">#&gt; B.(3,1)         -3.2392</span></span>
+<span id="cb6-119"><a href="#cb6-119" tabindex="-1"></a><span class="co">#&gt; B.(4,1)          0.8320</span></span>
+<span id="cb6-120"><a href="#cb6-120" tabindex="-1"></a><span class="co">#&gt; B.(5,1)          2.3106</span></span>
+<span id="cb6-121"><a href="#cb6-121" tabindex="-1"></a><span class="co">#&gt; B.(1,2)          0.9553</span></span>
+<span id="cb6-122"><a href="#cb6-122" tabindex="-1"></a><span class="co">#&gt; B.(2,2)          1.1013</span></span>
+<span id="cb6-123"><a href="#cb6-123" tabindex="-1"></a><span class="co">#&gt; B.(3,2)          1.2936</span></span>
+<span id="cb6-124"><a href="#cb6-124" tabindex="-1"></a><span class="co">#&gt; B.(4,2)         -0.8920</span></span>
+<span id="cb6-125"><a href="#cb6-125" tabindex="-1"></a><span class="co">#&gt; B.(5,2)         -2.5817</span></span>
+<span id="cb6-126"><a href="#cb6-126" tabindex="-1"></a><span class="co">#&gt; B.(1,3)         -0.1544</span></span>
+<span id="cb6-127"><a href="#cb6-127" tabindex="-1"></a><span class="co">#&gt; B.(2,3)         -0.2534</span></span>
+<span id="cb6-128"><a href="#cb6-128" tabindex="-1"></a><span class="co">#&gt; B.(3,3)         -1.0449</span></span>
+<span id="cb6-129"><a href="#cb6-129" tabindex="-1"></a><span class="co">#&gt; B.(4,3)          0.3990</span></span>
+<span id="cb6-130"><a href="#cb6-130" tabindex="-1"></a><span class="co">#&gt; B.(5,3)          0.3992</span></span>
+<span id="cb6-131"><a href="#cb6-131" tabindex="-1"></a><span class="co">#&gt; B.(1,4)         -0.1744</span></span>
+<span id="cb6-132"><a href="#cb6-132" tabindex="-1"></a><span class="co">#&gt; B.(2,4)         -0.4754</span></span>
+<span id="cb6-133"><a href="#cb6-133" tabindex="-1"></a><span class="co">#&gt; B.(3,4)          0.0987</span></span>
+<span id="cb6-134"><a href="#cb6-134" tabindex="-1"></a><span class="co">#&gt; B.(4,4)          0.6302</span></span>
+<span id="cb6-135"><a href="#cb6-135" tabindex="-1"></a><span class="co">#&gt; B.(5,4)          1.2261</span></span>
+<span id="cb6-136"><a href="#cb6-136" tabindex="-1"></a><span class="co">#&gt; B.(1,5)          0.0178</span></span>
+<span id="cb6-137"><a href="#cb6-137" tabindex="-1"></a><span class="co">#&gt; B.(2,5)          0.2035</span></span>
+<span id="cb6-138"><a href="#cb6-138" tabindex="-1"></a><span class="co">#&gt; B.(3,5)          0.8882</span></span>
+<span id="cb6-139"><a href="#cb6-139" tabindex="-1"></a><span class="co">#&gt; B.(4,5)         -0.4878</span></span>
+<span id="cb6-140"><a href="#cb6-140" tabindex="-1"></a><span class="co">#&gt; B.(5,5)          0.5761</span></span>
+<span id="cb6-141"><a href="#cb6-141" tabindex="-1"></a><span class="co">#&gt; Q.diag           0.1425</span></span>
+<span id="cb6-142"><a href="#cb6-142" tabindex="-1"></a><span class="co">#&gt; x0.X.carn        0.3796</span></span>
+<span id="cb6-143"><a href="#cb6-143" tabindex="-1"></a><span class="co">#&gt; x0.X.detr       -1.4360</span></span>
+<span id="cb6-144"><a href="#cb6-144" tabindex="-1"></a><span class="co">#&gt; x0.X.detr_herb  -5.8122</span></span>
+<span id="cb6-145"><a href="#cb6-145" tabindex="-1"></a><span class="co">#&gt; x0.X.herb       -1.1427</span></span>
+<span id="cb6-146"><a href="#cb6-146" tabindex="-1"></a><span class="co">#&gt; x0.X.omni       -2.7909</span></span>
+<span id="cb6-147"><a href="#cb6-147" tabindex="-1"></a><span class="co">#&gt; Initial states (x0) defined at t=1</span></span>
+<span id="cb6-148"><a href="#cb6-148" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-149"><a href="#cb6-149" tabindex="-1"></a><span class="co">#&gt; Standard errors have not been calculated. </span></span>
+<span id="cb6-150"><a href="#cb6-150" tabindex="-1"></a><span class="co">#&gt; Use MARSSparamCIs to compute CIs and bias estimates.</span></span>
+<span id="cb6-151"><a href="#cb6-151" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-152"><a href="#cb6-152" tabindex="-1"></a><span class="co">#&gt; Success! Converged in 220 iterations.</span></span>
+<span id="cb6-153"><a href="#cb6-153" tabindex="-1"></a><span class="co">#&gt; Function MARSSkfas used for likelihood calculation.</span></span>
+<span id="cb6-154"><a href="#cb6-154" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-155"><a href="#cb6-155" tabindex="-1"></a><span class="co">#&gt; MARSS fit is</span></span>
+<span id="cb6-156"><a href="#cb6-156" tabindex="-1"></a><span class="co">#&gt; Estimation method: BFGS </span></span>
+<span id="cb6-157"><a href="#cb6-157" tabindex="-1"></a><span class="co">#&gt; Estimation converged in 220 iterations. </span></span>
+<span id="cb6-158"><a href="#cb6-158" tabindex="-1"></a><span class="co">#&gt; Log-likelihood: -23.34317 </span></span>
+<span id="cb6-159"><a href="#cb6-159" tabindex="-1"></a><span class="co">#&gt; AIC: 108.6863   AICc: 261.3017   </span></span>
+<span id="cb6-160"><a href="#cb6-160" tabindex="-1"></a><span class="co">#&gt;  </span></span>
+<span id="cb6-161"><a href="#cb6-161" tabindex="-1"></a><span class="co">#&gt;                Estimate</span></span>
+<span id="cb6-162"><a href="#cb6-162" tabindex="-1"></a><span class="co">#&gt; B.(1,1)         -2.3823</span></span>
+<span id="cb6-163"><a href="#cb6-163" tabindex="-1"></a><span class="co">#&gt; B.(2,1)          1.0896</span></span>
+<span id="cb6-164"><a href="#cb6-164" tabindex="-1"></a><span class="co">#&gt; B.(3,1)         -0.5606</span></span>
+<span id="cb6-165"><a href="#cb6-165" tabindex="-1"></a><span class="co">#&gt; B.(4,1)         -0.0179</span></span>
+<span id="cb6-166"><a href="#cb6-166" tabindex="-1"></a><span class="co">#&gt; B.(5,1)          0.7345</span></span>
+<span id="cb6-167"><a href="#cb6-167" tabindex="-1"></a><span class="co">#&gt; B.(1,2)         -2.6838</span></span>
+<span id="cb6-168"><a href="#cb6-168" tabindex="-1"></a><span class="co">#&gt; B.(2,2)          1.1122</span></span>
+<span id="cb6-169"><a href="#cb6-169" tabindex="-1"></a><span class="co">#&gt; B.(3,2)         -0.6071</span></span>
+<span id="cb6-170"><a href="#cb6-170" tabindex="-1"></a><span class="co">#&gt; B.(4,2)          0.5630</span></span>
+<span id="cb6-171"><a href="#cb6-171" tabindex="-1"></a><span class="co">#&gt; B.(5,2)         -0.0574</span></span>
+<span id="cb6-172"><a href="#cb6-172" tabindex="-1"></a><span class="co">#&gt; B.(1,3)          3.5143</span></span>
+<span id="cb6-173"><a href="#cb6-173" tabindex="-1"></a><span class="co">#&gt; B.(2,3)         -0.4325</span></span>
+<span id="cb6-174"><a href="#cb6-174" tabindex="-1"></a><span class="co">#&gt; B.(3,3)          1.2171</span></span>
+<span id="cb6-175"><a href="#cb6-175" tabindex="-1"></a><span class="co">#&gt; B.(4,3)         -1.1742</span></span>
+<span id="cb6-176"><a href="#cb6-176" tabindex="-1"></a><span class="co">#&gt; B.(5,3)         -0.7598</span></span>
+<span id="cb6-177"><a href="#cb6-177" tabindex="-1"></a><span class="co">#&gt; B.(1,4)         -0.0724</span></span>
+<span id="cb6-178"><a href="#cb6-178" tabindex="-1"></a><span class="co">#&gt; B.(2,4)          0.4573</span></span>
+<span id="cb6-179"><a href="#cb6-179" tabindex="-1"></a><span class="co">#&gt; B.(3,4)          0.2121</span></span>
+<span id="cb6-180"><a href="#cb6-180" tabindex="-1"></a><span class="co">#&gt; B.(4,4)          0.5342</span></span>
+<span id="cb6-181"><a href="#cb6-181" tabindex="-1"></a><span class="co">#&gt; B.(5,4)          1.4439</span></span>
+<span id="cb6-182"><a href="#cb6-182" tabindex="-1"></a><span class="co">#&gt; B.(1,5)          1.0358</span></span>
+<span id="cb6-183"><a href="#cb6-183" tabindex="-1"></a><span class="co">#&gt; B.(2,5)         -1.1006</span></span>
+<span id="cb6-184"><a href="#cb6-184" tabindex="-1"></a><span class="co">#&gt; B.(3,5)          0.2629</span></span>
+<span id="cb6-185"><a href="#cb6-185" tabindex="-1"></a><span class="co">#&gt; B.(4,5)          0.2850</span></span>
+<span id="cb6-186"><a href="#cb6-186" tabindex="-1"></a><span class="co">#&gt; B.(5,5)         -0.7703</span></span>
+<span id="cb6-187"><a href="#cb6-187" tabindex="-1"></a><span class="co">#&gt; Q.diag           0.1881</span></span>
+<span id="cb6-188"><a href="#cb6-188" tabindex="-1"></a><span class="co">#&gt; x0.X.carn        1.7363</span></span>
+<span id="cb6-189"><a href="#cb6-189" tabindex="-1"></a><span class="co">#&gt; x0.X.detr       -1.4806</span></span>
+<span id="cb6-190"><a href="#cb6-190" tabindex="-1"></a><span class="co">#&gt; x0.X.detr_herb  -0.4085</span></span>
+<span id="cb6-191"><a href="#cb6-191" tabindex="-1"></a><span class="co">#&gt; x0.X.herb       -1.2921</span></span>
+<span id="cb6-192"><a href="#cb6-192" tabindex="-1"></a><span class="co">#&gt; x0.X.omni        0.8345</span></span>
+<span id="cb6-193"><a href="#cb6-193" tabindex="-1"></a><span class="co">#&gt; Initial states (x0) defined at t=1</span></span>
+<span id="cb6-194"><a href="#cb6-194" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-195"><a href="#cb6-195" tabindex="-1"></a><span class="co">#&gt; Standard errors have not been calculated. </span></span>
+<span id="cb6-196"><a href="#cb6-196" tabindex="-1"></a><span class="co">#&gt; Use MARSSparamCIs to compute CIs and bias estimates.</span></span>
+<span id="cb6-197"><a href="#cb6-197" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-198"><a href="#cb6-198" tabindex="-1"></a><span class="co">#&gt; Success! Converged in 187 iterations.</span></span>
+<span id="cb6-199"><a href="#cb6-199" tabindex="-1"></a><span class="co">#&gt; Function MARSSkfas used for likelihood calculation.</span></span>
+<span id="cb6-200"><a href="#cb6-200" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-201"><a href="#cb6-201" tabindex="-1"></a><span class="co">#&gt; MARSS fit is</span></span>
+<span id="cb6-202"><a href="#cb6-202" tabindex="-1"></a><span class="co">#&gt; Estimation method: BFGS </span></span>
+<span id="cb6-203"><a href="#cb6-203" tabindex="-1"></a><span class="co">#&gt; Estimation converged in 187 iterations. </span></span>
+<span id="cb6-204"><a href="#cb6-204" tabindex="-1"></a><span class="co">#&gt; Log-likelihood: -8.653387 </span></span>
+<span id="cb6-205"><a href="#cb6-205" tabindex="-1"></a><span class="co">#&gt; AIC: 79.30677   AICc: 231.9222   </span></span>
+<span id="cb6-206"><a href="#cb6-206" tabindex="-1"></a><span class="co">#&gt;  </span></span>
+<span id="cb6-207"><a href="#cb6-207" tabindex="-1"></a><span class="co">#&gt;                Estimate</span></span>
+<span id="cb6-208"><a href="#cb6-208" tabindex="-1"></a><span class="co">#&gt; B.(1,1)         -0.0208</span></span>
+<span id="cb6-209"><a href="#cb6-209" tabindex="-1"></a><span class="co">#&gt; B.(2,1)          0.6099</span></span>
+<span id="cb6-210"><a href="#cb6-210" tabindex="-1"></a><span class="co">#&gt; B.(3,1)          0.1791</span></span>
+<span id="cb6-211"><a href="#cb6-211" tabindex="-1"></a><span class="co">#&gt; B.(4,1)         -0.0165</span></span>
+<span id="cb6-212"><a href="#cb6-212" tabindex="-1"></a><span class="co">#&gt; B.(5,1)          0.5966</span></span>
+<span id="cb6-213"><a href="#cb6-213" tabindex="-1"></a><span class="co">#&gt; B.(1,2)          1.1379</span></span>
+<span id="cb6-214"><a href="#cb6-214" tabindex="-1"></a><span class="co">#&gt; B.(2,2)          0.6065</span></span>
+<span id="cb6-215"><a href="#cb6-215" tabindex="-1"></a><span class="co">#&gt; B.(3,2)          2.7719</span></span>
+<span id="cb6-216"><a href="#cb6-216" tabindex="-1"></a><span class="co">#&gt; B.(4,2)         -0.5077</span></span>
+<span id="cb6-217"><a href="#cb6-217" tabindex="-1"></a><span class="co">#&gt; B.(5,2)          1.7027</span></span>
+<span id="cb6-218"><a href="#cb6-218" tabindex="-1"></a><span class="co">#&gt; B.(1,3)         -0.4974</span></span>
+<span id="cb6-219"><a href="#cb6-219" tabindex="-1"></a><span class="co">#&gt; B.(2,3)         -0.2568</span></span>
+<span id="cb6-220"><a href="#cb6-220" tabindex="-1"></a><span class="co">#&gt; B.(3,3)         -1.7395</span></span>
+<span id="cb6-221"><a href="#cb6-221" tabindex="-1"></a><span class="co">#&gt; B.(4,3)          0.8265</span></span>
+<span id="cb6-222"><a href="#cb6-222" tabindex="-1"></a><span class="co">#&gt; B.(5,3)         -0.5155</span></span>
+<span id="cb6-223"><a href="#cb6-223" tabindex="-1"></a><span class="co">#&gt; B.(1,4)          0.3383</span></span>
+<span id="cb6-224"><a href="#cb6-224" tabindex="-1"></a><span class="co">#&gt; B.(2,4)         -0.2229</span></span>
+<span id="cb6-225"><a href="#cb6-225" tabindex="-1"></a><span class="co">#&gt; B.(3,4)         -0.3574</span></span>
+<span id="cb6-226"><a href="#cb6-226" tabindex="-1"></a><span class="co">#&gt; B.(4,4)          0.4981</span></span>
+<span id="cb6-227"><a href="#cb6-227" tabindex="-1"></a><span class="co">#&gt; B.(5,4)         -0.6097</span></span>
+<span id="cb6-228"><a href="#cb6-228" tabindex="-1"></a><span class="co">#&gt; B.(1,5)         -1.6698</span></span>
+<span id="cb6-229"><a href="#cb6-229" tabindex="-1"></a><span class="co">#&gt; B.(2,5)          0.3865</span></span>
+<span id="cb6-230"><a href="#cb6-230" tabindex="-1"></a><span class="co">#&gt; B.(3,5)         -2.8546</span></span>
+<span id="cb6-231"><a href="#cb6-231" tabindex="-1"></a><span class="co">#&gt; B.(4,5)          0.5559</span></span>
+<span id="cb6-232"><a href="#cb6-232" tabindex="-1"></a><span class="co">#&gt; B.(5,5)         -0.9264</span></span>
+<span id="cb6-233"><a href="#cb6-233" tabindex="-1"></a><span class="co">#&gt; Q.diag           0.0902</span></span>
+<span id="cb6-234"><a href="#cb6-234" tabindex="-1"></a><span class="co">#&gt; x0.X.carn       -1.6448</span></span>
+<span id="cb6-235"><a href="#cb6-235" tabindex="-1"></a><span class="co">#&gt; x0.X.detr       -0.6463</span></span>
+<span id="cb6-236"><a href="#cb6-236" tabindex="-1"></a><span class="co">#&gt; x0.X.detr_herb   0.2271</span></span>
+<span id="cb6-237"><a href="#cb6-237" tabindex="-1"></a><span class="co">#&gt; x0.X.herb       -2.2936</span></span>
+<span id="cb6-238"><a href="#cb6-238" tabindex="-1"></a><span class="co">#&gt; x0.X.omni       -0.3627</span></span>
+<span id="cb6-239"><a href="#cb6-239" tabindex="-1"></a><span class="co">#&gt; Initial states (x0) defined at t=1</span></span>
+<span id="cb6-240"><a href="#cb6-240" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-241"><a href="#cb6-241" tabindex="-1"></a><span class="co">#&gt; Standard errors have not been calculated. </span></span>
+<span id="cb6-242"><a href="#cb6-242" tabindex="-1"></a><span class="co">#&gt; Use MARSSparamCIs to compute CIs and bias estimates.</span></span>
+<span id="cb6-243"><a href="#cb6-243" tabindex="-1"></a><span class="fu">names</span>(aquacommz_allscen.marssls) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;Conc. = &quot;</span>, <span class="fu">c</span>(<span class="st">&quot;0&quot;</span>, <span class="st">&quot;0.1&quot;</span>, <span class="st">&quot;0.9&quot;</span>, <span class="st">&quot;6&quot;</span>, <span class="st">&quot;44&quot;</span> ), <span class="st">&quot; micro g/L&quot;</span>)</span></code></pre></div>
+</details>
+<p>We provide the function <code>estar::extractB()</code> which extracts
+<span class="math inline">\(\mathbf{B}\)</span> in matrix form from the
+fitted MARSS object and names the interacting groups</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>(aquacomm.Bls <span class="ot">&lt;-</span> aquacommz_allscen.marssls <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(<span class="sc">~</span>estar<span class="sc">::</span><span class="fu">extractB</span>(., </span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>                <span class="at">states_names =</span> <span class="fu">c</span>(<span class="st">&quot;Herbivores&quot;</span>, <span class="st">&quot;DetHerbivores&quot;</span>, <span class="st">&quot;Carnivores&quot;</span>, <span class="st">&quot;Omnivores&quot;</span>, <span class="st">&quot;Detrivores&quot;</span>))))</span></code></pre></div>
+</details>
+<pre><code>#&gt; $`Conc. = 0 micro g/L`
+#&gt;                Herbivores DetHerbivores Carnivores  Omnivores Detrivores
+#&gt; Herbivores    -0.00384054    -0.7944114  1.0676640  1.0645532  0.6450999
+#&gt; DetHerbivores -0.48775802    -0.7143126  0.8881352  2.2884880  0.2648297
+#&gt; Carnivores     0.49412621     0.3412916 -0.5910375 -0.4837852  0.2385650
+#&gt; Omnivores     -0.63562999    -1.0695943  1.1971242  1.7859672  0.5929082
+#&gt; Detrivores    -0.88599113    -0.2384849  1.0306840  1.1537171  0.7609775
+#&gt; 
+#&gt; $`Conc. = 0.1 micro g/L`
+#&gt;                Herbivores DetHerbivores Carnivores  Omnivores  Detrivores
+#&gt; Herbivores    -0.41652765   -0.39590416 -0.1699447  0.7078464  0.27842473
+#&gt; DetHerbivores -0.04607136   -0.05295295  0.8898280 -0.7164686 -0.11986370
+#&gt; Carnivores     0.78529501   -0.28965584 -0.1784333  0.2834296 -0.47550796
+#&gt; Omnivores     -0.65492182   -1.31427312 -0.2464757  0.6667780  0.06763712
+#&gt; Detrivores     1.00676461    0.42235586  0.1290599 -0.4993199  0.48032025
+#&gt; 
+#&gt; $`Conc. = 0.9 micro g/L`
+#&gt;               Herbivores DetHerbivores Carnivores   Omnivores  Detrivores
+#&gt; Herbivores    -0.6455068     0.9553172 -0.1544395 -0.17435612  0.01778414
+#&gt; DetHerbivores -1.6432166     1.1013087 -0.2533819 -0.47536805  0.20354936
+#&gt; Carnivores    -3.2391640     1.2935895 -1.0449297  0.09869478  0.88816165
+#&gt; Omnivores      0.8320019    -0.8920486  0.3989834  0.63018015 -0.48775593
+#&gt; Detrivores     2.3105803    -2.5817354  0.3991956  1.22614773  0.57609858
+#&gt; 
+#&gt; $`Conc. = 6 micro g/L`
+#&gt;                Herbivores DetHerbivores Carnivores  Omnivores Detrivores
+#&gt; Herbivores    -2.38234463   -2.68379362  3.5142992 -0.0723508  1.0358009
+#&gt; DetHerbivores  1.08957278    1.11219717 -0.4324573  0.4572830 -1.1006100
+#&gt; Carnivores    -0.56060383   -0.60711379  1.2170955  0.2120916  0.2629435
+#&gt; Omnivores     -0.01790964    0.56304823 -1.1742214  0.5341647  0.2849972
+#&gt; Detrivores     0.73450653   -0.05738783 -0.7598349  1.4439453 -0.7703449
+#&gt; 
+#&gt; $`Conc. = 44 micro g/L`
+#&gt;                Herbivores DetHerbivores Carnivores  Omnivores Detrivores
+#&gt; Herbivores    -0.02083992     1.1379372 -0.4973880  0.3383258 -1.6698239
+#&gt; DetHerbivores  0.60990448     0.6065011 -0.2567718 -0.2228877  0.3865387
+#&gt; Carnivores     0.17913798     2.7718747 -1.7394515 -0.3573693 -2.8545996
+#&gt; Omnivores     -0.01646089    -0.5076764  0.8264983  0.4981301  0.5559434
+#&gt; Detrivores     0.59659292     1.7027159 -0.5154681 -0.6096649 -0.9263735</code></pre>
+<p>Finally, having estimated <span class="math inline">\(\mathbf{B}\)</span> we can calculate all the
+functional stability metrics:</p>
+</div>
+<div id="reactivity" class="section level2">
+<h2>Reactivity</h2>
+<p>A positive value indicates the system is reactive and the higher its
+value, the faster the perturbation can grow. The aquatic community in
+our example seems to be reactive even when no insecticide is
+applied.</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>aquacomm.Bls <span class="sc">%&gt;%</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(estar<span class="sc">::</span>reactivity)</span></code></pre></div>
+</details>
+<pre><code>#&gt; $`Conc. = 0 micro g/L`
+#&gt; [1] 2.561053
+#&gt; 
+#&gt; $`Conc. = 0.1 micro g/L`
+#&gt; [1] 1.46357
+#&gt; 
+#&gt; $`Conc. = 0.9 micro g/L`
+#&gt; [1] 2.772984
+#&gt; 
+#&gt; $`Conc. = 6 micro g/L`
+#&gt; [1] 2.50594
+#&gt; 
+#&gt; $`Conc. = 44 micro g/L`
+#&gt; [1] 1.569554</code></pre>
+</div>
+<div id="maximal-amplification" class="section level2">
+<h2>Maximal amplification</h2>
+<p>The largest response of the community to the perturbation, it is a
+measure of the transient behavior of the system.</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>aquacomm.Bls <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(estar<span class="sc">::</span>max_amp)</span></code></pre></div>
+</details>
+<pre><code>#&gt; $`Conc. = 0 micro g/L`
+#&gt; [1] 7.235982
+#&gt; 
+#&gt; $`Conc. = 0.1 micro g/L`
+#&gt; [1] 4.568985
+#&gt; 
+#&gt; $`Conc. = 0.9 micro g/L`
+#&gt; [1] 7.173882
+#&gt; 
+#&gt; $`Conc. = 6 micro g/L`
+#&gt; [1] 5.567664
+#&gt; 
+#&gt; $`Conc. = 44 micro g/L`
+#&gt; [1] 3.938252</code></pre>
+</div>
+<div id="initial-resilience" class="section level2">
+<h2>Initial resilience</h2>
+<p>Initial resilience is the initial rate of return to equilibrium. The
+larger its value, the more stable the system, as its “worst case”
+initial rate of return to equilibrium is faster (Downing et
+al. 2020).</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>aquacomm.Bls <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(estar<span class="sc">::</span>init_resil)</span></code></pre></div>
+</details>
+<pre><code>#&gt; $`Conc. = 0 micro g/L`
+#&gt; [1] -0.8034616
+#&gt; 
+#&gt; $`Conc. = 0.1 micro g/L`
+#&gt; [1] -0.1462433
+#&gt; 
+#&gt; $`Conc. = 0.9 micro g/L`
+#&gt; [1] -0.5265344
+#&gt; 
+#&gt; $`Conc. = 6 micro g/L`
+#&gt; [1] -1.025015
+#&gt; 
+#&gt; $`Conc. = 44 micro g/L`
+#&gt; [1] -0.686173</code></pre>
+</div>
+<div id="asymptotic-resilience" class="section level2">
+<h2>Asymptotic resilience</h2>
+<p>The slowest/long-term asymptotic rate of return to equilibrium after
+a pulse perturbation. Asymptotic resilience can take on positive real
+numbers. The larger its value, the more stable the system as such
+communities have a faster long-term return to stable state.</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>aquacomm.Bls <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(estar<span class="sc">::</span>asympt_resil)</span></code></pre></div>
+</details>
+<pre><code>#&gt; $`Conc. = 0 micro g/L`
+#&gt; [1] -1.249486
+#&gt; 
+#&gt; $`Conc. = 0.1 micro g/L`
+#&gt; [1] -0.8430753
+#&gt; 
+#&gt; $`Conc. = 0.9 micro g/L`
+#&gt; [1] -1.79057
+#&gt; 
+#&gt; $`Conc. = 6 micro g/L`
+#&gt; [1] -1.169717
+#&gt; 
+#&gt; $`Conc. = 44 micro g/L`
+#&gt; [1] -1.112916</code></pre>
+</div>
+<div id="stochastic-invariability" class="section level2">
+<h2>Stochastic invariability</h2>
+<p>Inverse of the maximal response variance to white noise. The larger
+its value, the more stable the system as it indicates less variability
+due to random displacements of the system from the equilibrium.</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>aquacomm.Bls <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  <span class="fu">map</span>(estar<span class="sc">::</span>stoch_var)</span></code></pre></div>
+</details>
+<pre><code>#&gt; $`Conc. = 0 micro g/L`
+#&gt; [1] 23.9071
+#&gt; 
+#&gt; $`Conc. = 0.1 micro g/L`
+#&gt; [1] 5.286142
+#&gt; 
+#&gt; $`Conc. = 0.9 micro g/L`
+#&gt; [1] 13.90415
+#&gt; 
+#&gt; $`Conc. = 6 micro g/L`
+#&gt; [1] 11.75702
+#&gt; 
+#&gt; $`Conc. = 44 micro g/L`
+#&gt; [1] 13.94729</code></pre>
+</div>
+</div>
+<div id="performance-of-functional-metrics" class="section level1">
+<h1>Performance of functional metrics</h1>
+<p>We conducted the benchmark analysis of the execution time of the
+different functional metrics. The code used for the analysis is
+available in <code>performance_analysis.R</code>.</p>
+<p>While the time to run the calls can differ significantly from each
+other, the execution time did not exceed 0.05 seconds for our
+example.</p>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;jacobian_performance.rda&quot;</span>)</span></code></pre></div>
+</details>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>jacobian_benchmark <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>neval) <span class="sc">%&gt;%</span> </span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  kableExtra<span class="sc">::</span><span class="fu">kbl</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">&quot;striped&quot;</span>, <span class="st">&quot;hover&quot;</span>, <span class="st">&quot;condensed&quot;</span>, <span class="st">&quot;responsive&quot;</span>))</span></code></pre></div>
+</details>
+<table class="table table-striped table-hover table-condensed table-responsive" style="margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+Function call
+</th>
+<th style="text-align:right;">
+Min.
+</th>
+<th style="text-align:right;">
+Lower quart.
+</th>
+<th style="text-align:right;">
+Mean
+</th>
+<th style="text-align:right;">
+Median
+</th>
+<th style="text-align:right;">
+Upper quart.
+</th>
+<th style="text-align:right;">
+Max.
+</th>
+<th style="text-align:left;">
+Signif.
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+reactivity
+</td>
+<td style="text-align:right;">
+0.0002651
+</td>
+<td style="text-align:right;">
+0.0002924
+</td>
+<td style="text-align:right;">
+0.0003797
+</td>
+<td style="text-align:right;">
+0.0003213
+</td>
+<td style="text-align:right;">
+0.0003614
+</td>
+<td style="text-align:right;">
+0.0013451
+</td>
+<td style="text-align:left;">
+a
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+max_amp
+</td>
+<td style="text-align:right;">
+0.0013689
+</td>
+<td style="text-align:right;">
+0.0014863
+</td>
+<td style="text-align:right;">
+0.0082912
+</td>
+<td style="text-align:right;">
+0.0016132
+</td>
+<td style="text-align:right;">
+0.0019386
+</td>
+<td style="text-align:right;">
+0.6394164
+</td>
+<td style="text-align:left;">
+a
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+init_resil
+</td>
+<td style="text-align:right;">
+0.0002659
+</td>
+<td style="text-align:right;">
+0.0002910
+</td>
+<td style="text-align:right;">
+0.0003660
+</td>
+<td style="text-align:right;">
+0.0003150
+</td>
+<td style="text-align:right;">
+0.0003753
+</td>
+<td style="text-align:right;">
+0.0016038
+</td>
+<td style="text-align:left;">
+a
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+asympt_resil
+</td>
+<td style="text-align:right;">
+0.0002217
+</td>
+<td style="text-align:right;">
+0.0002457
+</td>
+<td style="text-align:right;">
+0.0003180
+</td>
+<td style="text-align:right;">
+0.0002694
+</td>
+<td style="text-align:right;">
+0.0003093
+</td>
+<td style="text-align:right;">
+0.0016270
+</td>
+<td style="text-align:left;">
+a
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+stoch_var
+</td>
+<td style="text-align:right;">
+0.0011134
+</td>
+<td style="text-align:right;">
+0.0012181
+</td>
+<td style="text-align:right;">
+0.0017989
+</td>
+<td style="text-align:right;">
+0.0013416
+</td>
+<td style="text-align:right;">
+0.0016967
+</td>
+<td style="text-align:right;">
+0.0186624
+</td>
+<td style="text-align:left;">
+a
+</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img role="img" aria-label="Density distribution of execution times of 100 runs of each of the different functions used to calculate functional metrics, as demonstrated in this vignette." src="figures/jacobian_benchmark.png" style="width:100.0%" alt="Density distribution of execution times of 100 runs of each of the different functions used to calculate functional metrics, as demonstrated in this vignette." />
+<div class="figcaption">Density distribution of execution times of 100
+runs of each of the different functions used to calculate functional
+metrics, as demonstrated in this vignette.</div>
+</div>
+</div>
+<div id="references" class="section level1">
+<h1>References</h1>
+<hr />
+<details>
+<summary>
+Session Info
+</summary>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">Sys.time</span>()</span></code></pre></div>
+</details>
+<pre><code>#&gt; [1] &quot;2025-11-18 15:45:43 CET&quot;</code></pre>
+<details class="chunk-details"><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+</details>
+<pre><code>#&gt; R version 4.4.1 (2024-06-14 ucrt)
+#&gt; Platform: x86_64-w64-mingw32/x64
+#&gt; Running under: Windows 11 x64 (build 26100)
+#&gt; 
+#&gt; Matrix products: default
+#&gt; 
+#&gt; 
+#&gt; locale:
+#&gt; [1] LC_COLLATE=C                     LC_CTYPE=English_Germany.utf8   
+#&gt; [3] LC_MONETARY=English_Germany.utf8 LC_NUMERIC=C                    
+#&gt; [5] LC_TIME=English_Germany.utf8    
+#&gt; 
+#&gt; time zone: Europe/Berlin
+#&gt; tzcode source: internal
+#&gt; 
+#&gt; attached base packages:
+#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     
+#&gt; 
+#&gt; other attached packages:
+#&gt;  [1] hesim_0.5.4       MARSS_3.11.9      purrr_1.2.0       tibble_3.3.0     
+#&gt;  [5] vegan_2.6-8       lattice_0.22-6    permute_0.9-7     kableExtra_1.4.0 
+#&gt;  [9] forcats_1.0.0     viridis_0.6.5     viridisLite_0.4.2 cowplot_1.1.3    
+#&gt; [13] ggplot2_4.0.0     dplyr_1.1.4       tidyr_1.3.1       estar_1.0-0      
+#&gt; 
+#&gt; loaded via a namespace (and not attached):
+#&gt;  [1] gtable_0.3.6       xfun_0.51          bslib_0.9.0        vctrs_0.6.5       
+#&gt;  [5] tools_4.4.1        generics_0.1.4     parallel_4.4.1     cluster_2.1.6     
+#&gt;  [9] pkgconfig_2.0.3    Matrix_1.7-0       data.table_1.14.8  RColorBrewer_1.1-3
+#&gt; [13] S7_0.2.0           lifecycle_1.0.4    compiler_4.4.1     farver_2.1.2      
+#&gt; [17] stringr_1.5.1      htmltools_0.5.8.1  sass_0.4.10        yaml_2.3.10       
+#&gt; [21] pillar_1.11.1      jquerylib_0.1.4    MASS_7.3-60.2      cachem_1.1.0      
+#&gt; [25] nlme_3.1-164       tidyselect_1.2.1   digest_0.6.37      mvtnorm_1.2-5     
+#&gt; [29] stringi_1.8.4      labeling_0.4.3     splines_4.4.1      fastmap_1.2.0     
+#&gt; [33] grid_4.4.1         expm_0.999-9       cli_3.6.3          magrittr_2.0.4    
+#&gt; [37] survival_3.6-4     withr_3.0.2        KFAS_1.5.1         scales_1.4.0      
+#&gt; [41] rmarkdown_2.30     gridExtra_2.3      zoo_1.8-12         msm_1.7.1         
+#&gt; [45] evaluate_1.0.5     knitr_1.50         mgcv_1.9-1         rlang_1.1.4       
+#&gt; [49] Rcpp_1.1.0         glue_1.8.0         xml2_1.3.5         svglite_2.1.0     
+#&gt; [53] rstudioapi_0.16.0  jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.1</code></pre>
+</details>
+<p><br></p>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-van_den_brink_effects_1996" class="csl-entry">
+Brink, Paul J. van den, René P. A. Van Wijngaarden, Wil G. H. Lucassen,
+Theo C. M. Brock, and Peter Leeuwangh. 1996. <span>“Effects of the
+Insecticide Dursban® <span>4E</span> (Active Ingredient Chlorpyrifos) in
+Outdoor Experimental Ditches: <span>II</span>. <span>Invertebrate</span>
+Community Responses and Recovery.”</span> <em>Environmental Toxicology
+and Chemistry</em> 15 (7): 1143–53. https://doi.org/<a href="http://doi.wiley.com/10.1002/etc.5620150719">http://doi.wiley.com/10.1002/etc.5620150719</a>.
+</div>
+<div id="ref-dominguez-garcia_unveiling_2019" class="csl-entry">
+Domínguez-García, Virginia, Vasilis Dakos, and Sonia Kéfi. 2019.
+<span>“Unveiling Dimensions of Stability in Complex Ecological
+Networks.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 116 (51): 25714–20. <a href="https://doi.org/10.1073/pnas.1904470116">https://doi.org/10.1073/pnas.1904470116</a>.
+</div>
+<div id="ref-downing_temporal_2020" class="csl-entry">
+Downing, Amy L., Craig Jackson, Claire Plunkett, Jayne Ackerman
+Lockhart, Shannon M. Schlater, and Mathew A. Leibold. 2020.
+<span>“Temporal Stability Vs. Community Matrix Measures of Stability and
+the Role of Weak Interactions.”</span> <em>Ecology Letters</em> 23 (10):
+1468–78. <a href="https://doi.org/10.1111/ele.13538">https://doi.org/10.1111/ele.13538</a>.
+</div>
+<div id="ref-novak_characterizing_2016" class="csl-entry">
+Novak, Mark, Justin D. Yeakel, Andrew E. Noble, Daniel F. Doak, Mark
+Emmerson, James A. Estes, Ute Jacob, M. Timothy Tinker, and J. Timothy
+Wootton. 2016. <span>“Characterizing <span>Species</span>
+<span>Interactions</span> to <span>Understand</span> <span>Press</span>
+<span>Perturbations</span>: <span>What</span> <span>Is</span> the
+<span>Community</span> <span>Matrix</span>?”</span> <em>Annual Review of
+Ecology, Evolution, and Systematics</em> 47 (1): 409–32. <a href="https://doi.org/10.1146/annurev-ecolsys-032416-010215">https://doi.org/10.1146/annurev-ecolsys-032416-010215</a>.
+</div>
+<div id="ref-wijngaarden_effects_1996" class="csl-entry">
+Wijngaarden, René P. A. van, Paul J. van den Brink, Steven J. H. Crum,
+Theo C. M. Brock, Peter Leeuwangh, and Oude Jan H. Voshaar. 1996.
+<span>“Effects of the Insecticide Dursban® <span>4E</span> (Active
+Ingredient Chlorpyrifos) in Outdoor Experimental Ditches:
+<span>I</span>. <span>Comparison</span> of Short-Term Toxicity Between
+the Laboratory and the Field.”</span> <em>Environmental Toxicology and
+Chemistry</em> 15 (7): 1133–42. https://doi.org/<a href="https://doi.org/10.1002/etc.5620150718">https://doi.org/10.1002/etc.5620150718</a>.
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
