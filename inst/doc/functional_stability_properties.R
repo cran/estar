@@ -170,7 +170,7 @@ invariability(
   b_data = aquacomm_resps
 )
 
-## ----invar_schem, echo=FALSE, fig.height = 4, fig.cap="Figure 2: Schematic representation of the possible metrics of invariability available in the estar package. 'lrr' refers to the log response ratio of the state variable in the disturbed system compared to the baseline time-series, and 'v' to 'state variable' in the disturbed system. a) and b) demonstrate calculation of invariability based on the standard deviation of the residuals of the fitted linear model, whereby the linear model fit is shown by a blue solid line. c) and d) demonstrate calculation of invariability based on the coefficient of variation", out.width = '100%'----
+## ----invar_schem, echo=FALSE, fig.height = 4, fig.cap="Figure 2: Schematic representation of how functional invariability is calculated by `estar`: $lrr$ and $diff$ refer to the log response ratio and the difference between the state variable in the disturbed system compared to the baseline time-series, $t_d$ is the time of disturbance. a) and b) illustrate the calculation of invariability as the coefficient of variation of the log response ratio and the difference, respectively; c and d) illustrate invariability calculated as the standard deviation of the residuals of the fitted linear model (blue solid line) of the log response ration and difference, respectively, as functions of time.", out.width = '500px'----
 knitr::include_graphics("figures/invariability.png")
 
 ## -----------------------------------------------------------------------------
@@ -194,7 +194,7 @@ resistance(
   b = "input",
   res_mode = "lrr",
   res_time = "max",
-  res_tf = c(1, 20),
+  res_tf = c(0.14, 28),
   vd_i = "statvar_db",
   td_i = "time",
   d_data = aquacomm_resps,
@@ -224,7 +224,7 @@ resistance(
   b = "input",
   res_mode = "diff",
   res_time = "max",
-  res_tf = c(1, 20),
+  res_tf = c(0.14, 28),
   vd_i = "statvar_db",
   td_i = "time",
   d_data = aquacomm_resps,
@@ -240,7 +240,7 @@ resistance(
   b_tf = c(-4, 0.14),
   res_time = "max",
   res_mode = "diff",
-  res_tf = c(1, 20),
+  res_tf =c(0.14, 28),
   vd_i = "statvar_bl",
   td_i = "time",
   d_data = aquacomm_resps
@@ -259,7 +259,7 @@ resistance(
   d_data = aquacomm_resps
 )
 
-## ----resistance_schem, fig.height = 4, echo=FALSE, fig.cap="Figure 3: Schematic representation of the possible metrics of resistance available in the estar package. 'lrr' and 'diff' refer, respectively, to the log response ratio and to the difference between the state variable in the disturbed system in relation to the baseline value(s), 'v' to 'state variable', 'td+1', to the first time step after disturbance, and 'tlow', to the time step of the highest response in relation to the baseline.", out.width = '100%'----
+## ----resistance_schem, fig.height = 4, echo=FALSE, fig.cap="Figure 3: Schematic representation of how functional rate of recovery is calculated by `estar`: $lrr$ and $diff$ refer, respectively, to the log response ratio and to the difference between the state variable in the disturbed system in relation to the baseline value(s), $v$ to 'state variable', $t_{res}$, is the user-defined time step when resistance is calculated, and $t_{high}$, to the time step of the highest response in relation to the baseline. The four possibilities of calculating resistance (a-d) resistance result from calculating resistance from $lrr$ and $diff$ at time steps $t_{res}$ and $t_{high}$.", out.width = '500px'----
 knitr::include_graphics("figures/resistance.png")
 
 ## -----------------------------------------------------------------------------
@@ -279,6 +279,19 @@ recovery_extent(
 ## -----------------------------------------------------------------------------
 recovery_extent(
   type = "functional",
+  response = "lrr",
+  b = "d",
+  summ_mode = "mean",
+  b_tf = c(-4, 0),
+  t_rec = 28,
+  vd_i = "statvar_db",
+  td_i = "time",
+  d_data = aquacomm_resps
+)
+
+## -----------------------------------------------------------------------------
+recovery_extent(
+  type = "functional",
   response = "diff",
   b = "input",
   t_rec = 28,
@@ -290,28 +303,15 @@ recovery_extent(
   b_data = aquacomm_resps
 )
 
-## -----------------------------------------------------------------------------
-recovery_extent(
-  type = "functional",
-  response = "lrr",
-  b = "d",
-  summ_mode = "mean",
-  b_tf = c(5, 10),
-  t_rec = 28,
-  vd_i = "statvar_db",
-  td_i = "time",
-  d_data = aquacomm_resps
-)
-
-## ----echo=FALSE, fig.height = 4, fig.cap="Figure 4: Schematic representation of the possible metrics of extent of recovery available in the estar package. 'lrr' refers to the log response ratio of the state variable in the disturbed system compared to the baseline time-series, 'diff' to the difference between them, and 'tpost', to a post-disturbance time step, specified by the user.", out.width = '100%'----
+## ----echo=FALSE, fig.height = 4, fig.cap="Figure 4: Schematic representation of how functional extent of recovery is calculated by `estar`. $t_{post}$ is the user-defined timestep when recovery is supposed to have happened. a) $lrr$ is the log response ratio of the state variable in the disturbed system compared to the baseline time-series and b) $diff$ to the difference between them.", out.width = '500px'----
 knitr::include_graphics("figures/extent_recovery.png")
 
 ## -----------------------------------------------------------------------------
 recovery_rate(
   type = "functional",
-  response = "v",
+  response = "lrr",
   b = "input",
-  metric_tf = c(1, 28),
+  metric_tf = c(0.14, 28),
   vd_i = "statvar_db",
   td_i = "time",
   d_data = aquacomm_resps,
@@ -325,7 +325,7 @@ recovery_rate(
   type = "functional",
   response = "v",
   b = "input",
-  metric_tf = c(1, 28),
+  metric_tf = c(0.14, 28),
   vd_i = "statvar_db",
   td_i = "time",
   d_data = aquacomm_resps,
@@ -334,14 +334,14 @@ recovery_rate(
   b_data = aquacomm_resps
 )
 
-## ----echo=FALSE, fig.height = 4, fig.cap="Figure 5: Schematic representation of the possible metrics of rate of recovery available in the estar package. 'lrr' refers to the log response ratio of the state variable in the disturbed system compared to the baseline time-series, 'v' to 'state variable'. The blue solid line identifies the linear model fitted to predict the response from time (along with its equation) and the double-headed arrow identifies the slope, which is the measure of rate of recovery", out.width = '100%'----
+## ----echo=FALSE, fig.height = 4, fig.cap="Figure 5: Schematic representation of how functional rate of recovery is calculated by `estar`: a) $lrr$ is the log response ratio of the state variable in the disturbed system compared to the baseline time-series, b) $v$ is the state variable. The blue solid line identifies the linear model fitted to predict the response from time (along with its equation) and the double-headed arrow identifies the slope, which is the measure of rate of recovery", out.width = '500px'----
 knitr::include_graphics("figures/rate_recovery.png")
 
 ## -----------------------------------------------------------------------------
 persistence(
   type = "functional",
   b = "input",
-  metric_tf = c(28, max(aquacomm_resps$time)),
+  metric_tf = c(28, 56),
   vd_i = "statvar_db",
   td_i = "time",
   d_data = aquacomm_resps,
@@ -355,13 +355,13 @@ persistence(
   type = "functional",
   b = "d",
   b_tf = c(-4, 0.14),
-  metric_tf = c(28, max(aquacomm_resps$time)),
+  metric_tf = c(28, 56),
   vd_i = "statvar_db",
   td_i = "time",
   d_data = aquacomm_resps
 )
 
-## ----echo=FALSE, out.width = '50%',vfig.cap="Figure 6: Schematic representation of the possible metrics of persistence available in the estar package. 'v' refers to 'state variable', 'lim_u' and 'lim_l' are the upper and lower limits defined as +1 and -1 standard deviation of the baseline state variable around the mean of the baseline state variable. 'ta' is the period for which persistence is calculated for, and 'tP', the period during which the state variable remained inside the limits."----
+## ----echo=FALSE, out.width = '300px', fig.cap="Figure 6: Schematic representation of how functional persistence is calculated by `estar`: $v_b \\pm sd_b$ is the  standard deviation limit around the mean ($v_b$) of the baseline state variable. $t_a$ is the period for which persistence is calculated for, and $t_P$, the period during which the state variable remained inside the limits."----
 
 knitr::include_graphics("figures/persistence.png")
 
@@ -378,7 +378,7 @@ oev(
   b_data = aquacomm_resps
 )
 
-## ----echo=FALSE, out.width = '50%',vfig.cap="Figure 7: Schematic representation of the calculation of Overall Ecological Stability in estar. 'lrr' refers to the log response ratio of the state variable in the disturbed system compared to the baseline time-series, 'td' is the time step where disturbance happened. The purple shaded area is the area under the curve calculated by the metric."----
+## ----echo=FALSE, out.width = '300px', fig.cap="Figure 7: Schematic representation of the calculation of overall ecological etability in `estar`: $lrr$ is the log response ratio of the state variable in the disturbed system compared to the baseline time-series, $t_d$ is the time step when disturbance happened. The purple shaded area is the area under the curve calculated by the metric."----
 
 knitr::include_graphics("figures/oev.png")
 

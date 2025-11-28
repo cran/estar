@@ -1,6 +1,6 @@
 Package: estar
 Title: Ecological Stability Metrics
-Version: 1.0-0
+Version: 1.0-1
 Authors@R: c(
     person(given = "Ludmilla",
            family = "Figueiredo",
@@ -30,7 +30,7 @@ Imports: ggplot2, stats, vegan, zoo
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2025-11-18 14:45:46 UTC; fx97izoz
+Packaged: 2025-11-26 15:38:48 UTC; fx97izoz
 Author: Ludmilla Figueiredo [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-8217-7800>),
   Viktoriia Radchuk [aut] (ORCID:
@@ -38,4 +38,4 @@ Author: Ludmilla Figueiredo [aut, cre] (ORCID:
   Cédric Scherer [ctb] (ORCID: <https://orcid.org/0000-0003-0465-2543>)
 Maintainer: Ludmilla Figueiredo <ludmilla.figueiredo@protonmail.com>
 Repository: CRAN
-Date/Publication: 2025-11-21 15:40:02 UTC
+Date/Publication: 2025-11-28 13:20:24 UTC

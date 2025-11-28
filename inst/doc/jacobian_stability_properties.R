@@ -1,6 +1,7 @@
 ## ----knit-setup, include=FALSE, message=FALSE---------------------------------
 knitr::opts_chunk$set(
-  comment = "#>"
+  comment = "#>",
+  warning=FALSE
   )
 options(rmarkdown.html_vignette.check_title = FALSE) ## title and VignetteIndexEntry are slightly different and this avoids a warning message every time it's rendered
 
@@ -21,7 +22,7 @@ label_intensity <- function(intensity, mu){
   paste0("Conc = ", intensity, " micro g/L")
 }
 
-## ----echo = FALSE, message = FALSE,  fig.height = 6, fig.width = 8, fig.cap = "Organism mean count (log axis) of the five functional groups over the course of ecotoxicological experiment. The vertical dashed line identifies the time when chloryfiros insecticide was applied (at week 0), and facets represent the different concentrations (micro g/L)."----
+## ----echo = FALSE, message = FALSE,  fig.height = 6, fig.width = 8, fig.cap = " Figure 2: Organism mean count (log axis) of the five functional groups over the course of ecotoxicological experiment. The vertical dashed line identifies the time when chloryfiros insecticide was applied (at week 0), and facets represent the different concentrations (micro g/L)."----
 (aquacomm_fgps.logplot <- aquacomm_fgps |>
   tidyr::pivot_longer(cols = c(herb, detr_herb, carn, omni, detr),
                       names_to = "gp", values_to = "abund") |>
