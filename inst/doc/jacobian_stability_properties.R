@@ -22,8 +22,8 @@ label_intensity <- function(intensity, mu){
   paste0("Conc = ", intensity, " micro g/L")
 }
 
-## ----echo = FALSE, message = FALSE,  fig.height = 6, fig.width = 8, fig.cap = " Figure 2: Organism mean count (log axis) of the five functional groups over the course of ecotoxicological experiment. The vertical dashed line identifies the time when chloryfiros insecticide was applied (at week 0), and facets represent the different concentrations (micro g/L)."----
-(aquacomm_fgps.logplot <- aquacomm_fgps |>
+## ----echo = FALSE, message = FALSE,  fig.height = 6, fig.width = 8, fig.cap = " Figure 3: Organism mean count (log axis) of the five functional groups over the course of ecotoxicological experiment. The vertical dashed line identifies the time when chloryfiros insecticide was applied (at week 0), and facets represent the different concentrations (micro g/L)."----
+(data_logplot <- aquacomm_fgps |>
   tidyr::pivot_longer(cols = c(herb, detr_herb, carn, omni, detr),
                       names_to = "gp", values_to = "abund") |>
   ## summarize to plot
@@ -52,26 +52,27 @@ diag(Z_I5) <- 1
 
 ## ----collapse=TRUE------------------------------------------------------------
 ## calculate z-scores of abundances
-aquacommz_allscen.ldf <- aquacomm_fgps %>%
-    dplyr::filter(time >= 1 , time <= 28) %>%
-    ungroup() %>%
-    dplyr::mutate_at(vars(herb, detr_herb, carn, omni, detr), 
-                     ~MARSS::zscore(.)) %>%
-    dplyr::mutate(across(c(herb, detr_herb, carn, omni, detr),
-                         ~dplyr::na_if(., 0))) %>%
-    tidyr::pivot_longer(cols = c(herb, detr_herb, carn, omni, detr),
-                        names_to = "fgp",
-                        values_to = "abund_z")
+data_zscores <- aquacomm_fgps %>%
+  dplyr::filter(time == 0.14 | (time >= 4 && time <= 28)) %>%
+  dplyr::mutate_at(vars(herb, detr_herb, carn, omni, detr),
+                   ~if_else(. == 0, log(. + 0.001), log(.))) %>%
+  ungroup() %>%
+  group_by(., repli) %>%
+  dplyr::mutate_at(vars(herb, detr_herb, carn, omni, detr),
+                   ~MARSS::zscore(.)) %>%
+  tidyr::pivot_longer(cols = c(herb, detr_herb, carn, omni, detr),
+                      names_to = "fgp",
+                      values_to = "abund_z")
 
 ## summarize abunds over replicates
-aquacommz_allscen.summldf <- aquacommz_allscen.ldf %>%
+data_zsumm <- data_zscores %>%
     dplyr::group_by(time, treat, fgp) %>%
     dplyr::summarize(abundz_mu = mean (abund_z),
                      abundz_sd = sd(abund_z)) %>%
     dplyr::ungroup()
 
 ## convert into time-series matrix
-aquacommz_allscen.summmxls <- aquacommz_allscen.summldf %>%
+data_matrix <- data_zsumm %>%
     dplyr::select(time, treat, fgp, abundz_mu) %>%
     split(.$treat) %>%
     purrr::map(~ dplyr::select(., time, fgp, abundz_mu) %>%
@@ -87,7 +88,7 @@ aquacommz_allscen.summmxls <- aquacommz_allscen.summldf %>%
 ### no observation error variance: 0 reps (summarized data), 5 gps
 R_05 <- matrix(list(0), 5, 5)
 
-aquacommz_allscen.marssls <- aquacommz_allscen.summmxls %>%
+data_marss <- data_matrix %>%
     purrr::map(~ MARSS(.,
                 list(B = "unconstrained",
                      U = "zero", A = "zero",
@@ -96,31 +97,31 @@ aquacommz_allscen.marssls <- aquacommz_allscen.summmxls %>%
                      R = R_05,
                      tinitx = 1),
                 method = "BFGS"))
-names(aquacommz_allscen.marssls) <- paste0("Conc. = ", c("0", "0.1", "0.9", "6", "44" ), " micro g/L")
+names(data_marss) <- paste0("Conc. = ", c("0", "0.1", "0.9", "6", "44" ), " micro g/L")
 
 ## -----------------------------------------------------------------------------
-(aquacomm.Bls <- aquacommz_allscen.marssls %>%
+(data_Bs <- data_marss %>%
   purrr::map(~estar::extractB(., 
                 states_names = c("Herbivores", "DetHerbivores", "Carnivores", "Omnivores", "Detrivores"))))
 
 ## -----------------------------------------------------------------------------
-aquacomm.Bls %>%
+data_Bs %>%
   purrr::map(estar::reactivity)
 
 ## -----------------------------------------------------------------------------
-aquacomm.Bls %>%
+data_Bs %>%
   purrr::map(estar::max_amp)
 
 ## -----------------------------------------------------------------------------
-aquacomm.Bls %>%
+data_Bs %>%
   purrr::map(estar::init_resil)
 
 ## -----------------------------------------------------------------------------
-aquacomm.Bls %>%
+data_Bs %>%
   purrr::map(estar::asympt_resil)
 
 ## -----------------------------------------------------------------------------
-aquacomm.Bls %>%
+data_Bs %>%
   map(estar::stoch_var)
 
 ## -----------------------------------------------------------------------------

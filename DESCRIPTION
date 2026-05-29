@@ -1,6 +1,6 @@
 Package: estar
 Title: Ecological Stability Metrics
-Version: 1.0-1
+Version: 2.0-0
 Authors@R: c(
     person(given = "Ludmilla",
            family = "Figueiredo",
@@ -21,7 +21,6 @@ Description: Standardises and facilitates the use of eleven established stabilit
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.1
 Suggests: testthat (>= 3.0.0), knitr, rmarkdown, Matrix, hesim,
         cowplot, viridis, forcats, tidyr, utils, MARSS, magrittr,
         dplyr, purrr, tibble, kableExtra
@@ -29,8 +28,11 @@ Depends: R (>= 4.1.0)
 Imports: ggplot2, stats, vegan, zoo
 VignetteBuilder: knitr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
+URL: https://github.com/ludmillafigueiredo/estar
+BugReports: https://github.com/ludmillafigueiredo/estar/issues
 NeedsCompilation: no
-Packaged: 2025-11-26 15:38:48 UTC; fx97izoz
+Packaged: 2026-05-22 04:24:56 UTC; fx97izoz
 Author: Ludmilla Figueiredo [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-8217-7800>),
   Viktoriia Radchuk [aut] (ORCID:
@@ -38,4 +40,4 @@ Author: Ludmilla Figueiredo [aut, cre] (ORCID:
   Cédric Scherer [ctb] (ORCID: <https://orcid.org/0000-0003-0465-2543>)
 Maintainer: Ludmilla Figueiredo <ludmilla.figueiredo@protonmail.com>
 Repository: CRAN
-Date/Publication: 2025-11-28 13:20:24 UTC
+Date/Publication: 2026-05-29 13:50:02 UTC
